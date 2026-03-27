@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise for Diya💜</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');
+
+        body {
+            margin: 0; font-family: 'Segoe UI', sans-serif; color: white;
+            overflow: hidden; background-color: #0d001a;
+        }
+
+        #bgVideo {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -2;
+        }
+
+        body::after {
+            content: ""; position: fixed; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(46,14,84,0.3) 0%, rgba(13,0,26,0.8) 100%);
+            top: 0; left: 0; z-index: -1;
+        }
+
+        .card {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%); width: 90%; max-width: 360px;
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px);
+            border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: zoomIn 0.5s ease; overflow: hidden;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .card-padding { padding: 30px 20px; }
+        .cursive-title { font-family: 'Great Vibes', cursive; font-size: 30px; margin: 10px 0; }
+        .sub-text { font-family: 'Dancing Script', cursive; font-size: 18px; opacity: 0.9; }
+
+        /* Progress Bar */
+        .progress-container { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; margin: 20px 0; overflow: hidden; }
+        .bar { height: 100%; width: 0%; background: linear-gradient(90deg, #a18cd1, #fbc2eb); transition: 0.1s; }
+
+        /* Buttons */
+        button {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white; padding: 12px 20px; border-radius: 30px; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px;
+        }
+
+        /* Timer & Reason Boxes */
+        .timer-grid, .reason-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .box-style { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 10px; }
+
+        /* Last Note Box (Expanding) */
+        .note-container {
+            border: 1px solid rgba(161, 140, 209, 0.6); background: rgba(13, 0, 26, 0.6);
+            border-radius: 20px; padding: 30px 20px 20px 20px; position: relative;
+            width: 90%; margin: 0 auto; transition: all 0.5s ease; min-height: 40px;
+        }
+        .note-label {
+            position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+            background: #1a0033; border: 1px solid rgba(161, 140, 209, 0.8);
+            padding: 4px 15px; border-radius: 20px; font-size: 11px; font-weight: bold; color: #fbc2eb;
+        }
+        .note-content { font-size: 15px; line-height: 1.6; text-align: left; white-space: pre-wrap; color: #efefff; }
+
+        .hidden { display: none; }
+        .p3-header { background: linear-gradient(90deg, #ff8cc6, #a18cd1); padding: 8px; font-size: 11px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<video autoplay muted loop id="bgVideo"><source src="13949-253035804.mp4" type="video/mp4"></video>
+<audio id="bgMusic" loop><source src="I Love you - Ash King & Clinton Cerejo (Lyrics) _ Lyrical Bam Hindi_128k.mp3"></audio>
+
+<div class="card" id="p1">
+    <div class="card-padding">
+        <img src="cute-bear.gif" style="width:100px;">
+        <h1 class="cursive-title">Hey Diya My Birthday Bestie</h1>
+        <h3 class="cursive-title">Happy Birthday, best friend this little surprise is made with friend just for Diya.😍</h3>
+
+
+        <p style="font-size: 18px; opacity: 4.7;">“Janamdin mubarak ho bestie, hamesha aise hi smile karti reh 😊✨”</p>
+        <button onclick="next(2)">Open Birthday Surprise 🎁</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p2">
+    <div class="card-padding">
+        <img src="panda-bear.gif" style="width:100px;">
+        <h2 class="cursive-title">Cuteness Meter 😍</h6>
+        <h2 class="cursive-title">Checking your cuteness leve unlocking the surprise</h1>
+        <div class="progress-container"><div class="bar" id="bar"></div></div>
+        <h3 id="percentage">0%</h3>
+        <button id="scanBtn" onclick="startScan()">Start Scan ✨</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p3">
+    <img src="21-41-11-629_512.webp" style="width:100px;">
+    <div class="p3-header">CUTENESS METER RESULT</div>
+    <div class="card-padding">
+      <p class="sub-text">Certified 100% Adorable 💕</p>
+       <h1 class="cursive-title" style="font-size: 40px;">Too Cute!</h1>
+        <p class="sub-text">Diya just broke the cuteness meter contine to open the celebration page💕</p>
+        <button onclick="next(4)">Open Celebration 🎊</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p4">
+    <div class="card-padding">
+        <h1 class="cursive-title">Our Little Celebration</h1>
+         <p class="sub-text">Birthday vibes unloced for Diya bas pyar, smiles, aur thoda sa magis.</p>
+        <img src="giphy.gif" style="width:120px;">
+        <p class="sub-text">Aaj ka din speial hai, kyunki tum ho.</p>
+        <p class="sub-text">you are my favorite resason to smile.</p>
+        
+        <button onclick="next(5)">Continue With Love 💕</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p5">
+    <div class="card-padding">
+        <h1 class="cursive-title">Birthday Countdown</h1>
+        <div class="timer-grid">
+            <div class="box-style"><h3 id="c-days">00</h3><p>Days</p></div>
+            <div class="box-style"><h3 id="c-hours">00</h3><p>Hours</p></div>
+            <div class="box-style"><h3 id="c-min">00</h3><p>Min</p></div>
+            <div class="box-style"><h3 id="c-sec">00</h3><p>Sec</p></div>
+        </div>
+        <button onclick="next(6)">Continue Surprise 🎉</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p6">
+    <div class="card-padding">
+        <img src="rabbit-animal.gif" style="width:120px;">
+        <h1 class="cursive-title">Birthday Surprise for Diya</h1>
+        <p class="sub-text">Princess mode on. Ready? to your surprise?</p>
+        <button onclick="next(7)">Open It 🎀</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p7">
+    <div class="card-padding">
+        <h1 class="cursive-title">Happy Birthday To You!</h1>
+        <div class="box-style"><img src="giphy (2).gif" style="width:100%; border-radius:10px;"></div>
+        <p class="sub-text"> A little page full of love ,smiles, and waem wishes. ✨</p>
+        <button onclick="next(8)">Continue Your Magic ✨</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p8">
+    <div class="card-padding">
+        <h1 class="cursive-title" style="color: #ff8cc6;">Why You Matter To Me</h1>
+        <div class="reason-grid">
+            <div class="box-style"><h4>🎧 Listening</h4><p style="font-size: 10px;">For every bakwas</p></div>
+            <div class="box-style"><h4>⭐ Support</h4><p style="font-size: 10px;">Makes it lighter</p></div>
+            <div class="box-style"><h4>🤝 Staying</h4><p style="font-size: 10px;">Through chaos</p></div>
+            <div class="box-style"><h4>🤣 Pagal</h4><p style="font-size: 10px;">But precious</p></div>
+        </div>
+        <button onclick="next(9)">Open My Last Note 💌</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p9">
+    <div class="card-padding">
+        <img src="giphy (1).gif" style="width:110px;">
+        <h1 class="cursive-title">One Last Thing...</h1>
+        <button onclick="startLastNote()">💌 Read Message</button>
+    </div>
+</div>
+
+<div class="card hidden" id="p10" style="background:transparent; border:none; box-shadow:none;">
+    <div class="card-padding">
+        <div class="note-container" id="noteBox">
+            <div class="note-label">LAST NOTE</div>
+            <div id="typewriterText" class="note-content"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function next(x) {
+        document.getElementById("bgMusic").play().catch(()=>{});
+        document.querySelectorAll(".card").forEach(c => c.classList.add("hidden"));
+        document.getElementById("p" + x).classList.remove("hidden");
+    }
+
+    function startScan() {
+        document.getElementById("scanBtn").style.display = "none";
+        let i = 0;
+        let interval = setInterval(() => {
+            i++;
+            document.getElementById("bar").style.width = i + "%";
+            document.getElementById("percentage").innerText = i + "%";
+            if(i === 100) { clearInterval(interval); setTimeout(() => next(3), 800); }
+        }, 40);
+    }
+
+    function startLastNote() {
+        next(10);
+        const text = "Hey Diya... 😌\n\nI don't say this often... 💭\nBut you mean more to me than you think. ❤️\n\nThrough fights, bakwas, stupid jokes, and random 3AM talks... 🌙\n\nYou stayed. 🤍\nAnd that means everything. ✨\n\nNo matter where life takes us...\nJust remember one thing — \nYou'll always have me. Always. ❤️\n\nHappy Birthday, Diya! 🎂";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById("typewriterText").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, 50);
+            }
+        }
+        setTimeout(type, 500);
+    }
+
+    const target = new Date("August 31 08, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const d = target - new Date().getTime();
+        document.getElementById("c-days").innerText = Math.floor(d / (1000 * 60 * 60 * 24));
+        document.getElementById("c-hours").innerText = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("c-min").innerText = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById("c-sec").innerText = Math.floor((d % (1000 * 60)) / 1000);
+    }, 1000);
+</script>
+</body>
+</html>

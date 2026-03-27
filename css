@@ -1,0 +1,66 @@
+
+:root {
+    --bg-color: #1a0b2e;
+    --card-bg: rgba(45, 27, 77, 0.6);
+    --accent: #ff79c6;
+    --text-white: #ffffff;
+}
+
+body {
+    background: radial-gradient(circle, #2d1b4d 0%, #0a0514 100%);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-white);
+    overflow: hidden;
+}
+
+.script-font { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--accent); }
+
+.page { display: none; width: 100%; justify-content: center; }
+.page.active { display: flex; animation: fadeIn 0.8s ease-in; }
+
+.card {
+    background: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    width: 380px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px rgba(255, 121, 198, 0.2);
+}
+
+.cat-gif { width: 120px; margin-bottom: 15px; }
+
+.loading-bar {
+    width: 100%;
+    height: 12px;
+    background: #333;
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff79c6, #bd93f9);
+    transition: width 0.1s linear;
+}
+
+.btn {
+    background: var(--accent);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 121, 198, 0.4);
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
